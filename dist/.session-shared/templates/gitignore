@@ -1,0 +1,6 @@
+# >>> session-shared (managed by ss init)
+/users/
+.team/raw/
+.claude/settings.local.json
+*.ss-tmp
+# <<< session-shared

@@ -1,0 +1,2 @@
+{"type":"user","message":{"role":"user","content":"Now add a unit test"},"uuid":"u3"}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"thinking","thinking":"more private reasoning","signature":"SIG2"},{"type":"text","text":"Added tests/login.test.ts"}]},"uuid":"a4"}

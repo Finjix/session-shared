@@ -1,0 +1,33 @@
+{
+  "description": "session-shared: team digest at session start; mirror transcripts to the shared folder",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "git ss start --hook", "timeout": 60, "statusMessage": "session-shared: team digest", "additionalContextLimit": 4000 }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "git ss capture --hook", "timeout": 60 }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          { "type": "command", "command": "git ss capture --hook", "timeout": 60 }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          { "type": "command", "command": "git ss capture --hook", "timeout": 3 }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+{"type":"user","message":{"role":"user","content":"Fix the login bug in src/auth"},"uuid":"u1","sessionId":"aaaa1111-2222-3333-4444-555566667777"}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"thinking","thinking":"secret plan reasoning about the bug","signature":"EqQBCkYIBxgCKkBSIGNATUREBLOB"},{"type":"text","text":"I'll look at src/auth/login.ts first."}]},"uuid":"a1"}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"redacted_thinking","data":"ENCRYPTEDBLOB"}]},"uuid":"a2"}
+{"type":"user","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"t1","content":"API_KEY=sk-ant-REDACTMEabcdefghijklmnopqrstu\nok"}]},"uuid":"u2"}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"Done. The token ghp_abcdefghijklmnopqrstuvwxyz0123456789 was removed from the config."}]},"uuid":"a3"}

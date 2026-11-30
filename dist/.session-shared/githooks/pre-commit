@@ -1,0 +1,36 @@
+#!/bin/sh
+# session-shared guard rails (installed through core.hooksPath=.session-shared/githooks).
+base=$(git config --get ss.base 2>/dev/null || echo main)
+branch=$(git symbolic-ref --short -q HEAD 2>/dev/null)
+staged=$(git diff --cached --name-only --diff-filter=ACMRD 2>/dev/null)
+[ -n "$staged" ] || exit 0
+
+fail() {
+  printf 'session-shared pre-commit: %s\n' "$*" >&2
+  printf '  (only if you are sure: git commit --no-verify)\n' >&2
+  exit 1
+}
+merging=0
+git rev-parse -q --verify MERGE_HEAD >/dev/null 2>&1 && merging=1
+
+if printf '%s\n' "$staged" | grep -q '^\.team/raw/'; then
+  fail "raw transcripts (.team/raw/) never go into git"
+fi
+
+if [ "$branch" = "$base" ]; then
+  [ "${SS_CONSOLIDATE:-}" = 1 ] || fail "branch $base is reserved for consolidation. Work in your worktree users/<name>/, or run git ss consolidate (it sets SS_CONSOLIDATE=1)."
+elif [ "$merging" = 0 ]; then
+  other=$(printf '%s\n' "$staged" | grep '^\.team/inbox/' | grep -v "^\.team/inbox/$branch/" | head -n 3)
+  [ -z "$other" ] || fail "these files belong to another member's inbox: $other"
+  kb=$(printf '%s\n' "$staged" | grep -E '^\.team/(kb/|ledger\.tsv)' | head -n 3)
+  [ -z "$kb" ] || fail "the knowledge base is maintained on $base by consolidation, not on member branches: $kb"
+fi
+
+# High-confidence secrets must not reach team notes (git history is hard to clean).
+pat='sk-(ant-|proj-)?[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|glpat-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----'
+hits=$(printf '%s\n' "$staged" | grep '^\.team/' | while IFS= read -r f; do
+  git cat-file -e ":$f" 2>/dev/null || continue
+  git show ":$f" 2>/dev/null | grep -Eq -- "$pat" && printf '%s ' "$f"
+done)
+[ -z "$hits" ] || fail "possible secret (token or private key) in: $hits- remove it and refer to where the secret lives instead"
+exit 0

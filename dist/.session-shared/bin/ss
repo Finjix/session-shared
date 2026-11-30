@@ -1,0 +1,19 @@
+#!/bin/sh
+# session-shared command line. Normally invoked as `git ss <command>` (a git alias that
+# `init` stores in the shared repository config), or through ss.cmd / ss.sh before that.
+SS_SUITE=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd) || exit 1
+export SS_SUITE
+. "$SS_SUITE/lib/common.sh"
+. "$SS_SUITE/lib/core.sh"
+
+ss_cmd=${1:-help}
+[ $# -gt 0 ] && shift
+case $ss_cmd in
+  init|join|start|peek|show|note|capture|end|sync|status|kb|consolidate|doctor)
+    . "$SS_SUITE/lib/cmd_$ss_cmd.sh"
+    "ss_cmd_$ss_cmd" "$@"
+    ;;
+  help|-h|--help) ss_usage ;;
+  version|--version) ss_say "session-shared $SS_VERSION" ;;
+  *) ss_die "unknown command '$ss_cmd' (run: git ss help)" ;;
+esac

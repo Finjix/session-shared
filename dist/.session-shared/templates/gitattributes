@@ -1,0 +1,12 @@
+# >>> session-shared (managed by ss init)
+.session-shared/** text eol=lf
+ss.sh text eol=lf
+ss.cmd text eol=crlf
+.team/** text eol=lf
+AGENTS.md text eol=lf
+CLAUDE.md text eol=lf
+.claude/settings.json text eol=lf
+.codex/hooks.json text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+# <<< session-shared
